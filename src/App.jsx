@@ -14,6 +14,7 @@ import {
   Coins
 } from 'lucide-react';
 import logo from './assets/logo_new.png';
+import bgVideo from './assets/3052883-uhd_3840_2160_30fps.mp4';
 
 const slides = [
   {
@@ -168,8 +169,27 @@ function App() {
 
   return (
     <div className="min-h-screen bg-[#030712] text-white font-sans overflow-hidden flex flex-col items-center justify-center p-8 relative">
+      {/* Background Video (Only on cover) */}
+      {currentSlide === 0 && (
+        <div className="absolute inset-0 z-0 transition-opacity duration-1000">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover opacity-20"
+          >
+            <source src={bgVideo} type="video/mp4" />
+          </video>
+          {/* Gradients and Overlays to ensure contrast */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#030712] via-transparent to-[#030712]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#030712] via-transparent to-[#030712]" />
+          <div className="absolute inset-0 bg-[#030712]/40" />
+        </div>
+      )}
+
       {/* Dynamic Background Mesh */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none z-[1]">
         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-600/10 rounded-full blur-[120px] animate-pulse" />
         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-900/10 rounded-full blur-[120px] animate-pulse" />
         <div className="absolute top-[20%] right-[15%] w-[30%] h-[30%] bg-indigo-600/5 rounded-full blur-[100px]" />
